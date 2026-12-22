@@ -9,7 +9,7 @@ class User(BaseModel):
     timestamp: datetime
 
 
-def parser(x, year):
+def parse_line(x, year):
     ip = re.search(r'from (\d+\.\d+\.\d+\.\d+)', x)
     username = re.search(r' for (invalid user )?(\S+)', x)
     timestamp = re.search(r'(^\w+\s+\w+\s+\S+\d+:\d+:\d+)', x)
