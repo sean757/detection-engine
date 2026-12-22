@@ -1,26 +1,16 @@
-from pydantic import BaseModel, ConfigDict
-import re
+from detection_engine.parser import parser
 
 log_line = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user admin from 203.0.113.45 port 52814 ssh2'
 log_line2 = 'Dec 21 03:20:11 web01 sshd[2240]: Failed password for sean from 198.51.100.7 port 40112 ssh2'
 log_line3 = 'Dec 21 03:15:02 web01 CRON[2301]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)'
 log_line4 = 'Dec 21 03:22:40 web01 sshd[2251]: Failed password for deploy-bot from 198.51.100.7 port 40990 ssh2'
-
-class User(BaseModel):
-    ip: str
-    name: str
-
-
-def parser(x):
-    ip = re.search(r'from (\d+\.\d+\.\d+\.\d+)', x)
-    if ip is None:
-        return None
-    else:
-        ip = ip.group(1)
-        username = re.search(r' for (invalid user )?(\w+\S+\w)', x).group(2)
-        user = User(ip=ip, name=username) 
-        return user
-
+log_line5 = 'Dec 21 03:22:40 web01 sshd[2251]: Failed password for pi from 198.51.100.7 port 40990 ssh2'
+log_line6 = 'Dec 21 03:25:16 web01 sshd[2260]: Invalid user pi from 198.51.100.7 port 41200'
+log_line7 = 'Dec 21 03:22:40 web01 sshd[2251]: Failed password for backup$ from 198.51.100.7 port 40990 ssh2'
+log_line8 = 'Dec 21 03:14:41 web01 sshd[2219]: Accepted password for sean from 203.0.113.45 port 52977 ssh2'
+log_line9 = 'Dec 21 03:14:41 web01 sshd[2219]: Accepted publickey for sean from 203.0.113.45 port 52977 ssh2'
+log_line0 = 'Dec 21 03:14:41 web01 sshd[2219]: Failed password for sean from 203.0.113.45 port 52977 ssh2'
+log_line11 = 'Dec 21 03:26:02 web01 sshd[2263]: error: maximum authentication attempts exceeded for root from 198.51.100.7 port 41310 ssh2 [preauth]'
 
 def test_parse():
     event = parser(log_line)
@@ -40,3 +30,32 @@ def test_parse3():
 def test_parse4():
     event4 = parser(log_line4)
     assert event4.name == 'deploy-bot'
+
+def test_parse5():
+    event5 = parser(log_line5)
+    assert event5.name == 'pi'
+
+def test_parse6():
+    event6 = parser(log_line6)
+    assert event6 is None
+
+def test_parse7():
+    event7 = parser(log_line7)
+    assert event7.name == 'backup$'
+
+def test_parse8():
+    event8 = parser(log_line8)
+    assert event8.login == True   
+  
+
+def test_parse9():
+    event9 = parser(log_line9)
+    assert event9.login == True
+
+def test_parse0():
+    event0 = parser(log_line0)
+    assert event0.login == False
+
+def test_parse11():
+    event = parser(log_line11)
+    assert event.login == False
