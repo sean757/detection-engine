@@ -1,0 +1,19 @@
+title: Attempted Admin Login
+id: de6b2c5f-042b-4cfa-a0c8-1613cbc36aa9
+status: test
+description: Detects when a user attempts to log in as an administrator.
+author: sean757
+date: 2026-12-24
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        login: False
+        name: 
+        - admin
+        - administrator
+    condition: selection
+falsepositives:
+    - Unknown
+level: medium
