@@ -1,5 +1,5 @@
 from detection_engine.parser import parse_line
-from detection_engine.rules import load_rule, check_rule
+from detection_engine.rules import check_rule, load_rule
 
 log_line = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user admin from 203.0.113.45 port 52814 ssh2'
 log_line2 = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user sean from 203.0.113.45 port 52814 ssh2'

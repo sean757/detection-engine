@@ -1,5 +1,6 @@
 import yaml
 
+
 def load_rule(file_path):
     with open(file_path, 'r') as file:
         rule = yaml.safe_load(file)
