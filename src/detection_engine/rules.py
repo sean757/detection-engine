@@ -1,5 +1,12 @@
 import yaml
+from pydantic import BaseModel
 
+from detection_engine.parser import User
+
+
+class Alert(BaseModel):
+    rule: dict
+    event: User
 
 def load_rule(file_path):
     with open(file_path, 'r') as file:
@@ -16,3 +23,13 @@ def check_rule(rule, event):
                 if v != actual:
                     return False
     return True
+
+def find_alerts(events, rules):
+    alerts = []
+    for event in events:
+        for rule in rules:
+            if check_rule(rule, event):
+                alert = Alert(rule=rule, event=event) 
+                alerts.append(alert)
+
+    return alerts

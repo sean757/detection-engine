@@ -1,4 +1,4 @@
-title: Known flagged IP address
+title: Flagged IP address
 id: de6b2c5f-042b-4cfa-a0c8-1613cbc36aa9
 status: test
 description: Detects when a user attempts to log in from a flagged IP address.

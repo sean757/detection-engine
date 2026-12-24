@@ -1,4 +1,4 @@
-title: Attempted Admin Login
+title: Attempted admin login
 id: de6b2c5f-042b-4cfa-a0c8-1613cbc36aa9
 status: test
 description: Detects when a user attempts to log in as an administrator.
