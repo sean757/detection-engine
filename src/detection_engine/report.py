@@ -1,5 +1,6 @@
 from detection_engine.parser import parse_line
 
+
 def get_report(year: str, logs: list):
     events = []
     skipped = []

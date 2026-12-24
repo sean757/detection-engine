@@ -1,6 +1,8 @@
-from pydantic import BaseModel, ConfigDict
 import re
 from datetime import datetime
+
+from pydantic import BaseModel
+
 
 class User(BaseModel):
     ip: str
@@ -13,11 +15,7 @@ def parse_line(x, year):
     ip = re.search(r'from (\d+\.\d+\.\d+\.\d+)', x)
     username = re.search(r' for (invalid user )?(\S+)', x)
     timestamp = re.search(r'(^\w+\s+\w+\s+\S+\d+:\d+:\d+)', x)
-    if ip is None:
-        return None
-    elif username is None:
-        return None
-    elif timestamp is None:
+    if ip is None or username is None or timestamp is None:
         return None
     else:
         ip = ip.group(1)

@@ -1,5 +1,6 @@
-from detection_engine.parser import parse_line
 from datetime import datetime
+
+from detection_engine.parser import parse_line
 
 log_line = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user admin from 203.0.113.45 port 52814 ssh2'
 log_line2 = 'Dec 21 03:20:11 web01 sshd[2240]: Failed password for sean from 198.51.100.7 port 40112 ssh2'

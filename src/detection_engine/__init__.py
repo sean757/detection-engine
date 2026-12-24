@@ -1,6 +1,8 @@
 import argparse
 from datetime import datetime
+
 from detection_engine.report import get_report
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(
