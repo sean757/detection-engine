@@ -6,8 +6,12 @@ def load_rule(file_path):
         return rule
 
 def check_rule(rule, event):
-    rule_path = rule['detection']['selection']
-    if event.name in rule_path['name'] and event.login == rule_path['login']:
-        return True
-    else:
-        return False
+    for k, v in rule['detection']['selection'].items():
+            actual = getattr(event, k)
+            if isinstance(v, list):
+                if actual not in v:
+                    return False
+            else:
+                if v != actual:
+                    return False
+    return True

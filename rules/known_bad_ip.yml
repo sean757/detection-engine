@@ -1,0 +1,16 @@
+title: Known flagged IP address
+id: de6b2c5f-042b-4cfa-a0c8-1613cbc36aa9
+status: test
+description: Detects when a user attempts to log in from a flagged IP address.
+author: sean757
+date: 2026-12-24
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        ip: '203.0.113.45'
+    condition: selection
+falsepositives:
+    - Unknown
+level: medium
