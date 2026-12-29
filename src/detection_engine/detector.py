@@ -20,7 +20,4 @@ class Detection:
                 return False
             else:
                 self.failures[event.ip].append(event.timestamp)
-                if len(self.failures[event.ip]) == self.limit:
-                    return True
-                else:
-                    return False
+                return len(self.failures[event.ip]) == self.limit
