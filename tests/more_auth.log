@@ -1,0 +1,30 @@
+Dec  3 08:58:12 web01 sshd[3101]: Accepted publickey for sean from 192.0.2.10 port 50112 ssh2
+Dec  3 09:02:47 web01 sshd[3108]: Failed password for sean from 192.0.2.10 port 50140 ssh2
+Dec  3 09:02:55 web01 sshd[3108]: Accepted password for sean from 192.0.2.10 port 50140 ssh2
+Dec 22 01:10:03 web01 sshd[4001]: Failed password for invalid user admin from 198.51.100.23 port 40110 ssh2
+Dec 22 01:10:09 web01 sshd[4003]: Failed password for invalid user administrator from 198.51.100.23 port 40122 ssh2
+Dec 22 01:10:15 web01 sshd[4005]: Failed password for invalid user Admin from 198.51.100.23 port 40138 ssh2
+Dec 22 01:10:21 web01 sshd[4007]: Failed password for invalid user admin2 from 198.51.100.23 port 40150 ssh2
+Dec 22 01:17:01 web01 CRON[4020]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec 22 02:31:40 web01 sshd[4102]: Failed password for root from 203.0.113.45 port 51200 ssh2
+Dec 22 02:31:44 web01 sshd[4104]: Failed password for admin from 203.0.113.45 port 51214 ssh2
+Dec 22 02:31:49 web01 sshd[4106]: Failed password for invalid user administrator from 203.0.113.45 port 51230 ssh2
+Dec 22 02:32:05 web01 sshd[4108]: Accepted password for admin from 203.0.113.45 port 51244 ssh2
+Dec 22 02:33:10 web01 sshd[4110]: Invalid user oracle from 203.0.113.45 port 51260
+Dec 22 02:33:12 web01 sshd[4110]: Failed password for invalid user oracle from 203.0.113.45 port 51260 ssh2
+Dec 22 03:05:00 web01 sshd[4150]: Failed password for git from 203.0.113.4 port 42000 ssh2
+Dec 22 03:05:08 web01 sshd[4152]: Failed password for git from 203.0.113.145 port 42016 ssh2
+Dec 22 04:00:01 web01 sshd[4200]: Failed password for root from 198.51.100.77 port 60001 ssh2
+Dec 22 04:00:06 web01 sshd[4202]: Failed password for root from 198.51.100.77 port 60002 ssh2
+Dec 22 04:00:11 web01 sshd[4204]: Failed password for root from 198.51.100.77 port 60003 ssh2
+Dec 22 04:00:17 web01 sshd[4206]: Failed password for root from 198.51.100.77 port 60004 ssh2
+Dec 22 04:00:22 web01 sshd[4208]: Failed password for root from 198.51.100.77 port 60005 ssh2
+Dec 22 04:00:28 web01 sshd[4210]: Failed password for root from 198.51.100.77 port 60006 ssh2
+Dec 22 04:00:29 web01 sshd[4210]: error: maximum authentication attempts exceeded for root from 198.51.100.77 port 60006 ssh2 [preauth]
+Dec 22 08:45:19 web01 sshd[4300]: Accepted publickey for deploy-bot from 192.0.2.20 port 38800 ssh2
+Dec 22 08:45:31 web01 sshd[4300]: Disconnected from user deploy-bot 192.0.2.20 port 38800
+Dec 22 09:12:02 web01 sshd[4310]: Accepted password for admin from 192.0.2.10 port 50300 ssh2
+Dec 22 09:30:44 web01 sudo[4322]:     sean : TTY=pts/0 ; PWD=/home/sean ; USER=root ; COMMAND=/usr/bin/apt update
+Dec 22 10:15:27 web01 sshd[4400]: Failed password for backup$ from 198.51.100.7 port 44010 ssh2
+Dec 22 11:20:36 web01 sshd[4450]: Accepted publickey for sean from 203.0.113.45 port 52010 ssh2
+Dec 22 11:59:59 web01 sshd[4460]: Failed password for invalid user admin from 192.0.2.99 port 41999 ssh2
