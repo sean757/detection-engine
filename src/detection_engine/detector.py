@@ -20,4 +20,10 @@ class Detection:
                 return False
             else:
                 self.failures[event.ip].append(event.timestamp)
+                recent = []
+                for time in self.failures[event.ip]:
+                    if  event.timestamp - time < self.timeframe:
+                        recent.append(time)
+                self.failures[event.ip] = recent
+
                 return len(self.failures[event.ip]) == self.limit
