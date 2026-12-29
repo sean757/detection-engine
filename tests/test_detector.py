@@ -11,23 +11,21 @@ log_line5 = 'Dec 22 01:10:03 web01 sshd[4001]: Failed password for invalid user 
 log_line6 = 'Dec 22 01:10:13 web01 sshd[4001]: Failed password for invalid user admin from 198.51.100.23 port 40110 ssh2'
 log_line7 = 'Dec 22 01:10:23 web01 sshd[4001]: Failed password for invalid user admin from 198.51.100.23 port 40110 ssh2'
 log_line8 = 'Dec 22 01:10:33 web01 sshd[4001]: Failed password for invalid user admin from 198.51.100.23 port 40110 ssh2'
+log_line9 = 'Dec 22 01:10:37 web01 sshd[4001]: Failed password for invalid user admin from 198.51.100.23 port 40110 ssh2'
 
-Detector = Detection(4, timedelta(seconds=60))
 
-def test_detection():
+
+def test_quick_failures_flag():
+    Detector = Detection(4, timedelta(seconds=60))
     event = parse_line(log_line5, '2026')
     assert Detector.check(event) == False
-    
-def test_detection2():
     event = parse_line(log_line6, '2026')
     assert Detector.check(event) == False
-
-def test_detection3():
     event = parse_line(log_line7, '2026')
     assert Detector.check(event) == False
-
-def test_detection4():
     event = parse_line(log_line8, '2026')
+    assert Detector.check(event) == True
+    event = parse_line(log_line9, '2026')
     assert Detector.check(event) == True
 
 

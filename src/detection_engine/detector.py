@@ -26,4 +26,4 @@ class Detection:
                         recent.append(time)
                 self.failures[event.ip] = recent
 
-                return len(self.failures[event.ip]) == self.limit
+                return len(self.failures[event.ip]) >= self.limit
