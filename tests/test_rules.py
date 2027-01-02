@@ -1,7 +1,7 @@
 import json
 
 from detection_engine.parser import parse_line
-from detection_engine.rules import Alert, check_rule, find_alerts, load_rule
+from detection_engine.rules import Alert, check_rule, find_alerts, load_rule, load_rules
 
 log_line = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user admin from 203.0.113.45 port 52814 ssh2'
 log_line2 = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user sean from 203.0.113.45 port 52814 ssh2'
@@ -36,3 +36,11 @@ def test_rules5():
     dict_alert = json.loads(json_alert)
     assert dict_alert['title'] == 'Login after repeated failures'
     assert dict_alert['level'] == 'critical'
+
+def test_find_alerts_folder():
+    rules = load_rules('rules')
+    rules_titles = []
+    for rule in rules:
+        rules_titles.append(rule['title'])
+    assert 'Attempted admin login' in rules_titles
+    assert 'Flagged IP address' in rules_titles
