@@ -7,11 +7,11 @@ from detection_engine.country import LocationDetector
 from detection_engine.detector import Detection
 from detection_engine.geo import geolocation
 from detection_engine.report import get_report
-from detection_engine.rules import Alert, find_alerts, load_rule
+from detection_engine.rules import Alert, find_alerts, load_rules
 
 
 def main() -> None:
-    rules = [load_rule('rules/admin_login.yml'), load_rule('rules/known_bad_ip.yml')]
+    rules = load_rules('rules')
     detector = Detection(4, 3, timedelta(seconds=60))
     locdetector = LocationDetector()
     parser = argparse.ArgumentParser(
@@ -56,9 +56,8 @@ def main() -> None:
                 print(f'Title: {alert.title} \n\t- Level: {alert.level} \n\t- User: {alert.event.name} \n\t- IP: {alert.event.ip} \n\t- Time: {alert.event.timestamp} \n\t- Country: {alert.country}')
             else:
                 print(f'Title: {alert.title} \n\t- Level: {alert.level} \n\t- User: {alert.event.name} \n\t- IP: {alert.event.ip} \n\t- Time: {alert.event.timestamp}')
-
-    if args.full is True:
-        for event in skipped:
-            print(f'{event}')
-
-    print(f'Total logged events: {len(count)} \nTotal skipped events: {len(skipped)} \nTotal alerts: {len(alerts)}')
+        
+        if args.full is True:
+            for event in skipped:
+                print(f'{event}')
+        print(f'Total logged events: {len(count)} \nTotal skipped events: {len(skipped)} \nTotal alerts: {len(alerts)}')
