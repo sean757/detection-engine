@@ -12,11 +12,14 @@ Written by hand in Python, with tests and linting run on every push.
 |---|---|---|
 | Attempted admin login | A login as `admin` or `administrator` fails | Medium |
 | Flagged IP address | Any login attempt, failed or successful, comes from a known bad IP | Medium |
+| Common service account targeted | A login as `oracle`, `git`, `postgres` or `test` fails | Low |
 | Repeated failed logins | One IP fails 4 or more times within 60 seconds | High |
 | Login after repeated failures | A login succeeds from an IP with 3 or more failures in the previous 60 seconds | Critical |
+| Repeated failed logins on one account | One account has 4 or more failures within 60 seconds, from any number of IPs | High |
+| Login after repeated failures on one account | A login succeeds on an account with 3 or more failures in the previous 60 seconds, from any number of IPs | Critical |
 | Login from a new country | An account logs in successfully from a country not seen for it before, including its first login | Low |
 
-The first two are defined in YAML files in `rules/`. The other three remember earlier events, so they are written in Python.
+The first three are YAML files in `rules/`. Every `.yml` file in that folder is loaded, so a new rule needs no change to the code. The others remember earlier events, so they are written in Python.
 
 ## Example
 
@@ -74,12 +77,14 @@ You need [uv](https://docs.astral.sh/uv/), which also manages Python for you.
 
 1. **Parse.** Each line of the log is turned into an event with an IP address, account name, outcome and time. Lines that are not login attempts are skipped and counted.
 2. **Match.** Every event is compared with the YAML rules. A rule lists the fields and values to look for.
-3. **Correlate.** Every event also goes through two detectors that keep a memory. One holds the recent failures for each IP in a sliding 60-second window. The other holds the countries each account has logged in from, using a local database, so no IP address leaves the machine.
+3. **Correlate.** Every event also goes through three detectors that keep a memory. Two hold recent failures in a sliding 60-second window, one counting per IP and the other per account. The third holds the countries each account has logged in from, using a local database, so no IP address leaves the machine.
 4. **Alert.** Every result has the same shape (title, level, event and country), whichever part produced it.
 
 ## Design decisions
 
 **Two limits for failed logins.** Four failures in 60 seconds raise an alert whether or not the attacker gets in. The limit drops to three when a login then succeeds, because a success makes the failures before it more worrying. With only the higher limit, an attacker who guessed correctly on the fourth try would go unnoticed.
+
+**Counting by IP and by account.** Counting by IP catches one machine trying many accounts. Counting by account catches one account being attacked from many machines. Both use the same class with a different setting. When a single IP attacks a single account, both raise an alert, and I accept the duplicate rather than risk hiding one.
 
 **False alarms over missed attackers.** Someone who mistypes their password three times in a minute and then gets it right will raise a critical alert. I accept this, because I would rather check on a real user than miss an attacker who has found the password. For the same reason, every failure past the limit raises its own alert.
 
@@ -92,7 +97,7 @@ You need [uv](https://docs.astral.sh/uv/), which also manages Python for you.
 ## Limitations and future work
 
 - **Patient attackers.** One guess every two minutes never reaches the limit. A second detector with a longer window would catch this.
-- **Attacks spread over many IPs.** Failures are counted per IP, so 500 addresses making one guess each are missed. Counting failures per account as well would catch this.
+- **Attacks spread over many IPs and many accounts.** If every guess uses a new address and a new account, neither count reaches its limit. Counting all failures together would catch this.
 - **No memory between runs.** Known countries are forgotten when the program ends, so each account's first login in a log always raises an alert.
 - **No year in the logs.** These logs leave out the year, so it has to be supplied, and a log that runs from December into January will be dated wrongly.
 - **Log order.** Events are assumed to be in time order, and to come from one time zone.

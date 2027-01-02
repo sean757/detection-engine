@@ -13,6 +13,7 @@ from detection_engine.rules import Alert, find_alerts, load_rules
 def main() -> None:
     rules = load_rules('rules')
     detector = Detection(4, 3, timedelta(seconds=60))
+    account_detector = Detection(4, 3, timedelta(seconds=60), 'name')
     locdetector = LocationDetector()
     parser = argparse.ArgumentParser(
         prog='SSH Detection Engine',
@@ -31,6 +32,8 @@ def main() -> None:
         for event in count:
             check = detector.check(event)
             check_success = detector.check_success(event)
+            account_check = account_detector.check(event)
+            account_check_success = account_detector.check_success(event)
             location = geolocation(reader, event)
             check_lo = locdetector.check_loc(event, location)
 
@@ -43,8 +46,14 @@ def main() -> None:
             if check_lo == True:
                 alert = Alert(event=event, title='Login from a new country', level='low', country=location)
                 alerts.append(alert)
+            if account_check == True:
+                alert = Alert(event=event, title='Repeated failed logins on one account', level='high')
+                alerts.append(alert)
+            if account_check_success == True:
+                alert = Alert(event=event, title='Login after repeated failures on one account', level='critical')
+                alerts.append(alert)
 
-    
+            
     if args.json is True:
         for alert in alerts:
             print(alert.model_dump_json())

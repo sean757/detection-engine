@@ -1,6 +1,7 @@
+from pathlib import Path
+
 import yaml
 from pydantic import BaseModel
-from pathlib import Path
 
 from detection_engine.parser import User
 

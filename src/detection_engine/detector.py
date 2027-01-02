@@ -5,39 +5,43 @@ class Detection:
     failures: dict[str, list]
     limit: int
     timeframe: timedelta
+    group_by: str
 
-    def __init__(self, limit, lower_limit, timeframe):
+    def __init__(self, limit, lower_limit, timeframe, group_by='ip'):
         self.failures = {}
         self.limit = limit
         self.lower_limit = lower_limit
         self.timeframe = timeframe
+        self.group_by = group_by
 
     def check(self, event):
+        ip_key = getattr(event, self.group_by)
         if event.login == True:
             return False
         else:
-            if event.ip not in self.failures:
-                self.failures[event.ip] = [event.timestamp]
+            if ip_key not in self.failures:
+                self.failures[ip_key] = [event.timestamp]
                 return False
             else:
-                self.failures[event.ip].append(event.timestamp)
+                self.failures[ip_key].append(event.timestamp)
                 recent = []
-                for time in self.failures[event.ip]:
+                for time in self.failures[ip_key]:
                     if  event.timestamp - time < self.timeframe:
                         recent.append(time)
-                self.failures[event.ip] = recent
+                self.failures[ip_key] = recent
 
-                return len(self.failures[event.ip]) >= self.limit
+                return len(self.failures[ip_key]) >= self.limit
 
     def check_success(self, event):
+        ip_key = getattr(event, self.group_by)
         if event.login == False:
             return False
         else:
-            if event.ip not in self.failures:
+            if ip_key not in self.failures:
                 return False
             else: 
                 recent = []
-                for time in self.failures[event.ip]:
+                for time in self.failures[ip_key]:
                     if  event.timestamp - time < self.timeframe:
                         recent.append(time)
 
