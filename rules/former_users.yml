@@ -1,0 +1,14 @@
+title: Former user account used
+id: b37f3868-9ae9-4c7c-a983-eb8947e9e53c
+description: Any login attempt on an account that should be closed
+level: high
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    name:
+      - former-user
+  condition: selection
+falsepositives:
+  - An old script or device that still uses the account

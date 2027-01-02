@@ -1,0 +1,14 @@
+title: Decoy account used
+id: 7c0a6e96-7e86-4e41-ab03-0e2ccd9e3868
+description: Any login attempt on an account that no real person should ever use
+level: high
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    name:
+      - backup-admin
+  condition: selection
+falsepositives:
+  - Someone testing that the decoy works

@@ -1,0 +1,15 @@
+title: Root login attempted
+id: d035099f-896f-4742-a03b-b17775e834bc
+description: A failed login as root, the account attackers try most often
+level: medium
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    login: False
+    name:
+      - root
+  condition: selection
+falsepositives:
+  - An administrator who mistyped the root password

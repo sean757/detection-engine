@@ -12,14 +12,22 @@ Written by hand in Python, with tests and linting run on every push.
 |---|---|---|
 | Attempted admin login | A login as `admin` or `administrator` fails | Medium |
 | Flagged IP address | Any login attempt, failed or successful, comes from a known bad IP | Medium |
+| Root logged in | A login as `root` succeeds | High |
+| Root login attempted | A login as `root` fails | Medium |
+| Service account logged in | A login as `www-data`, `nobody`, `daemon` or `backup` succeeds | High |
 | Common service account targeted | A login as `oracle`, `git`, `postgres` or `test` fails | Low |
+| Default device account targeted | A login as `pi`, `ubuntu`, `ec2-user` or `vagrant` fails | Low |
+| Common guessed name targeted | A login as `user`, `guest`, `demo` or `support` fails | Low |
+| Database account targeted | A login as `mysql`, `mongodb` or `redis` fails | Low |
+| Decoy account used | Anyone tries the decoy account | High |
+| Former user account used | Anyone tries a closed account | High |
 | Repeated failed logins | One IP fails 4 or more times within 60 seconds | High |
 | Login after repeated failures | A login succeeds from an IP with 3 or more failures in the previous 60 seconds | Critical |
 | Repeated failed logins on one account | One account has 4 or more failures within 60 seconds, from any number of IPs | High |
 | Login after repeated failures on one account | A login succeeds on an account with 3 or more failures in the previous 60 seconds, from any number of IPs | Critical |
 | Login from a new country | An account logs in successfully from a country not seen for it before, including its first login | Low |
 
-The first three are YAML files in `rules/`. Every `.yml` file in that folder is loaded, so a new rule needs no change to the code. The others remember earlier events, so they are written in Python.
+The first eleven are YAML files in `rules/`. Every `.yml` file in that folder is loaded, so a new rule needs no change to the code. The last five remember earlier events, so they are written in Python.
 
 ## Example
 

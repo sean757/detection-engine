@@ -1,0 +1,18 @@
+title: Default device account targeted
+id: 45e968c1-01f2-466e-a894-4faf777d227e
+description: A failed login as a default account from common devices and cloud images
+level: low
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    login: False
+    name:
+      - pi
+      - ubuntu
+      - ec2-user
+      - vagrant
+  condition: selection
+falsepositives:
+  - A real user of one of these default accounts with the wrong password or key

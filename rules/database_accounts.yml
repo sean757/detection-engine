@@ -1,0 +1,17 @@
+title: Database account targeted
+id: 7a400ee7-ad13-4b6a-a16a-76d6b98bf440
+description: A failed login as an account created by common database software
+level: low
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    login: False
+    name:
+      - mysql
+      - mongodb
+      - redis
+  condition: selection
+falsepositives:
+  - A database administrator who mistyped the password

@@ -1,0 +1,15 @@
+title: Root logged in
+id: d960311c-7236-4061-b15f-f2d98f0f563f
+description: A successful login as root, which many servers turn off completely
+level: high
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    login: True
+    name:
+      - root
+  condition: selection
+falsepositives:
+  - An administrator who is allowed to log in directly as root

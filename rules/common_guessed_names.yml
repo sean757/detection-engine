@@ -1,0 +1,18 @@
+title: Common guessed name targeted
+id: c9ac80a4-baaa-4c8d-bc7f-7a4dc8d49298
+description: A failed login as a generic name that attackers often guess
+level: low
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    login: False
+    name:
+      - user
+      - guest
+      - demo
+      - support
+  condition: selection
+falsepositives:
+  - A real account with one of these names and the wrong password
