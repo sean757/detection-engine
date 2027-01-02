@@ -5,8 +5,10 @@ from detection_engine.parser import User
 
 
 class Alert(BaseModel):
-    rule: dict
+    title: str
+    level: str
     event: User
+    country: str | None = None
 
 def load_rule(file_path):
     with open(file_path, 'r') as file:
@@ -29,7 +31,7 @@ def find_alerts(events, rules):
     for event in events:
         for rule in rules:
             if check_rule(rule, event):
-                alert = Alert(rule=rule, event=event) 
+                alert = Alert(title=rule['title'], level=rule['level'], event=event) 
                 alerts.append(alert)
 
     return alerts

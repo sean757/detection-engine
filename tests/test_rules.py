@@ -1,5 +1,7 @@
+import json
+
 from detection_engine.parser import parse_line
-from detection_engine.rules import check_rule, find_alerts, load_rule
+from detection_engine.rules import Alert, check_rule, find_alerts, load_rule
 
 log_line = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user admin from 203.0.113.45 port 52814 ssh2'
 log_line2 = 'Dec 21 03:14:07 web01 sshd[2211]: Failed password for invalid user sean from 203.0.113.45 port 52814 ssh2'
@@ -26,3 +28,11 @@ def test_rules4():
     event = parse_line(log_line3, '2026')
     rule = load_rule('rules/known_bad_ip.yml')
     assert check_rule(rule, event) == True
+
+def test_rules5():
+    event = parse_line(log_line3, '2026')
+    alert = Alert(event=event, title='Login after repeated failures', level='critical')
+    json_alert = alert.model_dump_json()
+    dict_alert = json.loads(json_alert)
+    assert dict_alert['title'] == 'Login after repeated failures'
+    assert dict_alert['level'] == 'critical'

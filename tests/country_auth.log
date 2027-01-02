@@ -1,0 +1,4 @@
+Dec 27 09:00:00 web01 sshd[6001]: Accepted password for sean from 212.58.244.20 port 50001 ssh2
+Dec 27 18:30:00 web01 sshd[6002]: Accepted password for sean from 212.58.244.20 port 50002 ssh2
+Dec 28 03:10:00 web01 sshd[6003]: Failed password for sean from 8.8.8.8 port 50003 ssh2
+Dec 28 03:10:20 web01 sshd[6004]: Accepted password for sean from 8.8.8.8 port 50004 ssh2
